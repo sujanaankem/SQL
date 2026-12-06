@@ -1,81 +1,39 @@
-/*=================================
-    UNION
-    UNION ALL
-    INTERSECT
-    EXCEPT
-=================================*/
-
--- Create Table 1
-CREATE TABLE ClassA
-(
-    StudentName VARCHAR(50)
+-- 1. CREATE TABLES
+CREATE TABLE ClassA (
+    StudentID INT PRIMARY KEY,
+    StudentName VARCHAR(100) NOT NULL
 );
 
--- Insert Data
-INSERT INTO ClassA
-VALUES
-('Rahul'),
-('Priya'),
-('Kiran');
-
--- Create Table 2
-CREATE TABLE ClassB
-(
-    StudentName VARCHAR(50)
+CREATE TABLE ClassB (
+    StudentID INT PRIMARY KEY,
+    StudentName VARCHAR(100) NOT NULL
 );
 
--- Insert Data
-INSERT INTO ClassB
+-- 2. INSERT SAMPLE DATA
+INSERT INTO ClassA (StudentID, StudentName)
 VALUES
-('Priya'),
-('Kiran'),
-('Anjali');
+    (1, 'Aarav'),
+    (2, 'Diya'),
+    (3, 'Rohan'),
+    (4, 'Meera');
 
---------------------------------------------------
--- UNION
--- Combines records and removes duplicates
---------------------------------------------------
+INSERT INTO ClassB (StudentID, StudentName)
+VALUES
+    (2, 'Diya'),
+    (4, 'Meera'),
+    (5, 'Kabir');
+
+-- 3. EXCEPT (Shows records in ClassA but not in ClassB)
+-- Supported in MySQL 8.0.31+
 SELECT StudentName
 FROM ClassA
-
-UNION
-
-SELECT StudentName
-FROM ClassB;
-
---------------------------------------------------
--- UNION ALL
--- Combines records and keeps duplicates
---------------------------------------------------
-SELECT StudentName
-FROM ClassA
-
-UNION ALL
-
-SELECT StudentName
-FROM ClassB;
-
---------------------------------------------------
--- INTERSECT
--- Shows common records in both tables
---------------------------------------------------
-SELECT StudentName
-FROM ClassA
-
-INTERSECT
-
-SELECT StudentName
-FROM ClassB;
-
---------------------------------------------------
--- EXCEPT
--- Shows records in ClassA
--- but not in ClassB
---------------------------------------------------
-SELECT StudentName
-FROM ClassA
-
 EXCEPT
-
 SELECT StudentName
 FROM ClassB;
+
+-- 4. COMPATIBLE ALTERNATIVE FOR ALL MYSQL VERSIONS
+SELECT DISTINCT a.StudentName
+FROM ClassA a
+LEFT JOIN ClassB b
+    ON a.StudentName = b.StudentName
+WHERE b.StudentName IS NULL;
